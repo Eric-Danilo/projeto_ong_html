@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    justify-content: center;
+    align-items: center;
+    display: block; 
+}
+/* cabeçalho pagina */
+header {
+    background-color: greenyellow;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+}
+
+.nome_pag {
+    font-family: "JetBrains Mono", monospace;
+    font-style: normal;
+    font-optical-sizing: auto;
+}
+
+
+.logo_cabecalho {
+    display: flex;
+    height: 75px;
+}
+
+.cabecalho_principal {    
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    height: 75px;
+    margin: 10px;
+    padding: 25px;
+    color: rgb(8, 8, 8);
+}
+
+/* rodape site */
+footer{
+    margin-top: 25vh;
+}
+
+.rodape_site{
+    background-color: greenyellow;
+    color: black;
+    justify-items: center;    
+}
+
+
+/* barra navegacao */
+nav {
+    background-color: rgba(61, 87, 10, 0.521);
+}
+
+.barra_navegacao a {
+    margin-top: 5px;
+    padding: 5px;
+    text-decoration: none;
+    color: rgb(252, 247, 247);        
+}
+/* sobre nos */
+
+section{
+    grid-template-columns: repeat(2, 1fr);
+}
+.sobre_nos{
+    display: grid;      
+    padding: 15px;
+}
+
+.fachada {    
+    height: 35vh;
+    display: flex;
+
+}
+/* section dos projetos da ong */
+article {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 5px;
+
+}
+
+.nossos_projetos img{
+    width: 75px;
+    height: auto;
+}
+
+/* contatos */
+aside {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;    
+}
+
+.contatos {
+    margin: 7px;
+}
+
+/* doações */
+.doacao_titulo {
+    text-align: center;
+}
+form {
+    display: flex;
+    justify-content: center;
+}
+
+.doacao {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.opcao_doar_valor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.doacao label:hover{
+    background-color: wheat;
+    cursor: pointer;
+}
+
+form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: rgba(61, 87, 10, 0.521);
+    color: white;
+}
+
+form button:hover {
+    cursor: pointer;
+    background: white;
+    color: rgba(61, 87, 10, 0.521);
+}
+
+@media screen and (max-width: 768px) {
+
+    .cabecalho_principal {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        height: auto;
+        padding: 15px;
+    }
+
+    .barra_navegacao {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .sobre_nos {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .fachada {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .nossos_projetos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .nossos_projetos article {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nossos_projetos img {
+        width: 100%;
+        max-width: 180px;
+        height: auto;
+    }
+
+    aside {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .contatos {
+        overflow-wrap: anywhere;
+    }
+
+    footer {
+        margin-top: 40px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .cabecalho_principal {
+        flex-direction: column;
+        text-align: center;
+        margin: 0;
+        padding: 15px;
+    }
+
+    .nome_pag {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .logo_cabecalho {
+        max-width: 80px;
+        height: auto;
+    }
+
+    .barra_navegacao {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .sobre_nos {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .sobre_nos h1,
+    .nossos_projetos h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .fachada {
+        width: 100%;
+        height: auto;
+    }
+
+    .nossos_projetos {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .nossos_projetos article {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .nossos_projetos img {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+    }
+
+    aside {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contatos {
+        padding: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .opcoes_doacao {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .doacao {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    .caixa_doacao {
+        padding: 12px 6px;
+    }
+
+    form button {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .rodape_site {
+        text-align: center;
+        padding: 15px;
+    }
+}

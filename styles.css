@@ -308,3 +308,84 @@ form button:hover {
         padding: 15px;
     }
 }
+/* =====================================================
+   NOVAS SEÇÕES (conversor, voluntário, mapa)
+   Escopo em .extra para não alterar o visual existente
+   ===================================================== */
+.extra { padding: 10px 15px; }
+
+.extra .bloco { max-width: 900px; margin: 30px auto 0; }
+.extra .bloco > h3 { text-align: center; margin-bottom: 12px; }
+
+.extra .duas_colunas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.extra .campo { display: block; margin: 8px 0; }
+.extra input[type="text"], .extra input[type="email"], .extra input[type="tel"],
+.extra input[type="password"], .extra input[type="number"], .extra select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #999;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.extra #resultado_conversao { margin: 10px 0; padding: 10px; background: wheat; border-radius: 5px; }
+.extra #cotacoes { font-size: .9rem; }
+.extra .cotacao { display: inline-block; margin: 4px 8px 4px 0; padding: 6px 10px; border: 1px solid rgba(61, 87, 10, 0.521); border-radius: 5px; }
+.extra .sobe { color: green; }
+.extra .desce { color: firebrick; }
+.extra #resultado_impacto ul { list-style: none; }
+.extra #resultado_impacto li { margin: 6px 0; padding: 8px; background: wheat; border-radius: 5px; }
+
+/* formulário de voluntário (sobrescreve o "form" global, que é flex) */
+.extra .form_voluntario { display: block; }
+.extra .grade_form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 18px; }
+.extra .campo_form.largo { grid-column: 1 / -1; }
+.extra .campo_form label { display: block; margin-bottom: 3px; }
+.extra .campo_form label.check { display: flex; gap: 8px; align-items: flex-start; }
+.extra input.invalido, .extra select.invalido { border-color: firebrick; background: #fff6f5; }
+.extra input.valido, .extra select.valido { border-color: green; }
+.extra .erro { display: block; min-height: 1.2em; font-size: .8rem; color: firebrick; }
+.extra .forca { height: 6px; margin-top: 5px; background: #ddd; border-radius: 3px; overflow: hidden; }
+.extra .forca span { display: block; height: 100%; width: 0; transition: width .25s, background .25s; }
+.extra .form_voluntario button { margin: 18px auto 0; }
+
+/* mapa */
+.extra .barra_mapa { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.extra .barra_mapa button, .extra .barra_mapa a {
+    padding: 8px 14px;
+    border-radius: 5px;
+    background-color: rgba(61, 87, 10, 0.521);
+    color: white;
+    text-decoration: none;
+    border: none;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.extra .barra_mapa button:hover, .extra .barra_mapa a:hover { background: white; color: rgba(61, 87, 10, 0.521); }
+#mapa_ong { height: 360px; border-radius: 8px; z-index: 1; }
+.marcador_patinha { font-size: 28px; text-align: center; line-height: 1; }
+
+/* mensagens */
+.mensagem { text-align: center; margin: 10px auto; max-width: 700px; }
+.ok_msg { color: darkgreen; }
+.erro_msg { color: firebrick; }
+.erro_api { color: firebrick; }
+
+/* voltar ao topo */
+#btn_topo {
+    position: fixed; right: 16px; bottom: 16px;
+    width: 42px; height: 42px;
+    border: none; border-radius: 50%;
+    background-color: rgba(61, 87, 10, 0.8);
+    color: white; font-size: 1.3rem; cursor: pointer;
+}
+#btn_topo[hidden] { display: none; }
+
+@media screen and (max-width: 768px) {
+    .extra .duas_colunas, .extra .grade_form { grid-template-columns: 1fr; }
+}

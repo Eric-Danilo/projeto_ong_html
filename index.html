@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title >Projeto Patinhas</title>
     <link rel="icon" href="./src/Ícone de Patinha com Coração recortado.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>    
     <header>
         <div class="cabecalho_principal">            
             <p class="nome_pag">Projeto<br>Patinhas</p>
-            <img src="/src/logo_site.png" alt="logo_site" class="logo_cabecalho">        
+            <img src="./src/logo_site.png" alt="logo_site" class="logo_cabecalho">        
         </div>
     </header> 
 
@@ -150,6 +151,92 @@
             <button type="reset">Doar</button>
         </div>         
     </form>
+    <p id="msg_doacao" class="mensagem" role="status" aria-live="polite"></p>
+
+    <!-- ===== NOVAS SEÇÕES ===== -->
+    <div class="extra">
+
+        <section class="bloco" id="conversor">
+            <h3>Conversor e Impacto da Doação</h3>
+            <div class="duas_colunas">
+                <div>
+                    <label class="campo">Valor em reais (BRL)
+                        <input type="number" id="valor_brl" min="0" step="0.01" placeholder="Ex.: 50">
+                    </label>
+                    <label class="campo">Converter para
+                        <select id="moeda_destino">
+                            <option value="USD">Dólar americano (USD)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                        </select>
+                    </label>
+                    <p id="resultado_conversao" aria-live="polite">Informe um valor para converter.</p>
+                    <div id="cotacoes" aria-live="polite"><p>Carregando cotações…</p></div>
+                </div>
+                <div>
+                    <h4>Impacto da sua doação</h4>
+                    <div id="resultado_impacto" aria-live="polite">
+                        <p>Informe um valor ao lado ou escolha uma opção em Doações.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bloco" id="voluntario">
+            <h3>Seja um Voluntário</h3>
+            <form id="form_voluntario" class="form_voluntario" novalidate>
+                <div class="grade_form">
+                    <div class="campo_form"><label for="nome">Nome completo</label>
+                        <input type="text" id="nome" autocomplete="name"><small class="erro" data-erro-para="nome"></small></div>
+                    <div class="campo_form"><label for="email">E-mail</label>
+                        <input type="email" id="email" autocomplete="email"><small class="erro" data-erro-para="email"></small></div>
+                    <div class="campo_form"><label for="telefone">Telefone / WhatsApp</label>
+                        <input type="tel" id="telefone" placeholder="(83) 91234-5678"><small class="erro" data-erro-para="telefone"></small></div>
+                    <div class="campo_form"><label for="disponibilidade">Disponibilidade</label>
+                        <select id="disponibilidade">
+                            <option value="">Selecione…</option>
+                            <option>Dias de semana</option>
+                            <option>Fins de semana</option>
+                            <option>Qualquer dia</option>
+                        </select><small class="erro" data-erro-para="disponibilidade"></small></div>
+                    <div class="campo_form"><label for="senha">Senha (mínimo 8 caracteres)</label>
+                        <input type="password" id="senha" autocomplete="new-password">
+                        <div class="forca"><span id="barra_forca"></span></div>
+                        <small class="erro" data-erro-para="senha"></small></div>
+                    <div class="campo_form"><label for="senha2">Confirmar senha</label>
+                        <input type="password" id="senha2" autocomplete="new-password"><small class="erro" data-erro-para="senha2"></small></div>
+                    <div class="campo_form"><label for="cep">CEP</label>
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9" autocomplete="postal-code"><small class="erro" data-erro-para="cep"></small></div>
+                    <div class="campo_form"><label for="numero">Número</label>
+                        <input type="text" id="numero"><small class="erro" data-erro-para="numero"></small></div>
+                    <div class="campo_form largo"><label for="logradouro">Rua</label>
+                        <input type="text" id="logradouro"><small class="erro" data-erro-para="logradouro"></small></div>
+                    <div class="campo_form"><label for="bairro">Bairro</label>
+                        <input type="text" id="bairro"><small class="erro" data-erro-para="bairro"></small></div>
+                    <div class="campo_form"><label for="cidade">Cidade</label>
+                        <input type="text" id="cidade"><small class="erro" data-erro-para="cidade"></small></div>
+                    <div class="campo_form"><label for="uf">UF</label>
+                        <input type="text" id="uf" maxlength="2"><small class="erro" data-erro-para="uf"></small></div>
+                    <div class="campo_form largo"><label class="check"><input type="checkbox" id="termos"> Concordo em ser contatado(a) pela equipe do Projeto Patinhas.</label>
+                        <small class="erro" data-erro-para="termos"></small></div>
+                </div>
+                <button type="submit">Quero ajudar</button>
+            </form>
+            <div id="resultado_voluntario" class="mensagem" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="bloco" id="mapa">
+            <h3>Onde estamos</h3>
+            <div class="barra_mapa">
+                <button type="button" id="btn_centralizar">Centralizar na ONG</button>
+                <button type="button" id="btn_minha_loc">Distância até mim</button>
+                <a id="link_rota" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+            <div id="mapa_ong" role="region" aria-label="Mapa com a localização do Projeto Patinhas"></div>
+            <p id="info_mapa" class="mensagem" role="status" aria-live="polite"></p>
+        </section>
+    </div>
+
+    <button type="button" id="btn_topo" aria-label="Voltar ao topo" hidden>↑</button>
 
 
     <footer>
@@ -158,5 +245,7 @@
         </div>
     </footer>
     
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="./script.js"></script>
 </body>
 </html>
